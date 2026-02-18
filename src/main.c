@@ -19,7 +19,6 @@ bool validasi_ratu(int row[], int col[], int count) {
         for (int j = i + 1; j < count; j++) {
             if (row[i] == row[j] || col[i] == col[j]) return false;
             if (abs(row[i] - row[j]) == 1 && abs(col[i] - col[j]) == 1) return false;
-            if (abs(row[i] - row[j]) == 2 && abs(col[i] - col[j]) == 2) return false;
         }
     }
     return true;
@@ -50,9 +49,8 @@ int main(){
     char filename[100];
 
     printf("Masukkan nama file: ");
-    if (scanf("%99s", filename) != 1){
+    if (scanf("%99s", filename) != 1)
         return 1;
-    }
 
     FILE *fp = fopen(filename, "r");
     if (!fp) {
